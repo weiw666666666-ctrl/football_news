@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "豆包网页翻译",
+  "version": "1.0.0",
+  "description": "使用豆包大模型API实现网页翻译功能",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.doubao.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

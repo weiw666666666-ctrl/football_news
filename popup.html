@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>网页翻译</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    h1 {
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #333;
+    }
+    .section {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    h2 {
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: #666;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    button.secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    button.secondary:hover {
+      background: #e0e0e0;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <h1>网页翻译</h1>
+  
+  <!-- 快速翻译 -->
+  <div class="section">
+    <h2>快速翻译</h2>
+    <label for="translate-text">输入文本：</label>
+    <input type="text" id="translate-text" placeholder="请输入要翻译的文本">
+    <button id="translate-btn">翻译</button>
+  </div>
+  
+  <!-- 页面翻译 -->
+  <div class="section">
+    <h2>页面翻译</h2>
+    <button id="translate-page-btn">翻译当前页面</button>
+  </div>
+  
+  <!-- 设置 -->
+  <div class="section">
+    <h2>设置</h2>
+    <label for="api-key">豆包API密钥：</label>
+    <input type="text" id="api-key" placeholder="请输入API密钥">
+    
+    <label for="target-language">目标语言：</label>
+    <select id="target-language">
+      <option value="zh-CN">中文</option>
+      <option value="en-US">英文</option>
+      <option value="ja-JP">日文</option>
+      <option value="ko-KR">韩文</option>
+      <option value="fr-FR">法文</option>
+      <option value="de-DE">德文</option>
+    </select>
+    
+    <label for="source-language">源语言：</label>
+    <select id="source-language">
+      <option value="auto">自动检测</option>
+      <option value="zh-CN">中文</option>
+      <option value="en-US">英文</option>
+      <option value="ja-JP">日文</option>
+      <option value="ko-KR">韩文</option>
+      <option value="fr-FR">法文</option>
+      <option value="de-DE">德文</option>
+    </select>
+    
+    <button id="save-settings-btn">保存设置</button>
+  </div>
+  
+  <!-- 状态信息 -->
+  <div id="status" class="status" style="display: none;"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
